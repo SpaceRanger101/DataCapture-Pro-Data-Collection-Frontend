@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Login — DataCapture Pro</title>
+
+  <style>
+    :root {--bg:#f4f7fb;--card:#fff;--muted:#6b7280;--accent:#2563eb;--text:#0f172a;}
+    [data-theme="dark"] {--bg:#0b1220;--card:#071126;--muted:#9aa6b2;--accent:#60a5fa;--text:#e6eef8;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);}
+    a{text-decoration:none;color:inherit;}
+    .page-center{display:flex;align-items:center;justify-content:center;height:100vh;}
+    .card{background:var(--card);padding:24px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06);width:100%;max-width:360px;text-align:center;}
+    input{width:100%;padding:10px;margin-bottom:12px;border:1px solid #e6eef8;border-radius:8px;background:transparent;color:var(--text);}
+    .btn{background:var(--accent);color:white;padding:10px;border:none;border-radius:8px;cursor:pointer;transition:0.2s;width:100%;}
+    .btn:hover{opacity:0.85;}
+    .btn-small{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:6px 8px;border-radius:6px;cursor:pointer;width:100%;margin-top:6px;}
+    label{font-weight:600;margin-bottom:6px;display:block;text-align:left;}
+    h1{margin-bottom:20px;}
+  </style>
+</head>
+<body>
+  <main class="page-center">
+    <form id="loginForm" class="card">
+      <h1>Login</h1>
+      <label>Username</label>
+      <input id="username" required />
+      <label>Password</label>
+      <input id="password" type="password" required />
+      <button type="submit" class="btn">Login</button>
+    </form>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

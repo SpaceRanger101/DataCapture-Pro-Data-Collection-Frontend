@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Records — DataCapture Pro</title>
+
+  <style>
+    :root {--bg:#f4f7fb;--card:#fff;--muted:#6b7280;--accent:#2563eb;--text:#0f172a;}
+    [data-theme="dark"] {--bg:#0b1220;--card:#071126;--muted:#9aa6b2;--accent:#60a5fa;--text:#e6eef8;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);}
+    a{text-decoration:none;color:inherit;}
+    .topnav{display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:wrap;}
+    .topnav a{padding:8px 12px;border-radius:6px;color:var(--muted);font-weight:600;}
+    .topnav a.active{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,0.06);color:var(--text);}
+    .topnav .right{margin-left:auto;display:flex;gap:8px;}
+    .btn{background:var(--accent);color:white;padding:10px;border:none;border-radius:8px;cursor:pointer;transition:0.2s;}
+    .btn:hover{opacity:0.85;}
+    .btn.alt{background:transparent;border:1px solid var(--accent);color:var(--accent);}
+    .btn-small{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:6px 8px;border-radius:6px;cursor:pointer;}
+    .btn-small:hover{opacity:0.8;}
+    .page-center{display:flex;align-items:center;justify-content:center;height:calc(100vh - 50px);}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06);}
+    input, select, textarea{width:100%;padding:10px;border:1px solid #e6eef8;border-radius:8px;background:transparent;color:var(--text);}
+    .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap;}
+    .toolbar input{flex:1;}
+    .actions{display:flex;gap:6px;flex-wrap:wrap;}
+    .table-card{overflow:auto;}
+    table{width:100%;border-collapse:collapse;}
+    thead th{background:var(--accent);color:white;padding:10px;text-align:left;}
+    tbody td{padding:10px;border-bottom:1px solid rgba(0,0,0,0.06);}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+    @media(max-width:900px){.grid-2{grid-template-columns:1fr;}}
+    .pagination{display:flex;gap:8px;justify-content:center;padding:10px;margin-top:8px;}
+    .pill{padding:6px 10px;border-radius:6px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;}
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.4);}
+    .modal-card{width:100%;max-width:540px;background:var(--card);padding:20px;border-radius:12px;}
+    .hidden{display:none;}
+    label{font-weight:600;margin-bottom:6px;display:block;}
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html">Add</a>
+    <a href="records.html" class="active">Records</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <div class="right">
+      <button id="themeToggle" class="btn-small">Dark</button>
+      <a href="login.html" class="btn-small">Logout</a>
+    </div>
+  </nav>
+
+  <main class="page-center">
+    <div style="width:100%; max-width:900px;">
+      <h1 style="text-align:center; margin-bottom:16px;">All Records</h1>
+
+      <div class="toolbar">
+        <input id="search" placeholder="Search by name, email, phone, location..." />
+        <select id="sortSelect">
+          <option value="">Sort: None</option>
+          <option value="name-asc">Name ↑</option>
+          <option value="name-desc">Name ↓</option>
+          <option value="age-asc">Age ↑</option>
+          <option value="age-desc">Age ↓</option>
+          <option value="location-asc">Location ↑</option>
+        </select>
+        <div class="actions">
+          <button id="exportCsv" class="btn-small">Export CSV</button>
+          <button id="exportXlsx" class="btn-small">Export XLSX</button>
+          <button id="exportPdf" class="btn-small">Export PDF</button>
+          <button id="printBtn" class="btn-small">Print</button>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <table id="recordsTable">
+          <thead>
+            <tr>
+              <th>Full name</th>
+              <th>Age</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Gender</th>
+              <th>Location</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit modal -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Edit Record</h3>
+      <form id="editForm">
+        <label>Full name</label><input id="edit_fullname" required />
+        <label>Age</label><input id="edit_age" type="number" min="0" required />
+        <label>Email</label><input id="edit_email" type="email" required />
+        <label>Phone</label><input id="edit_phone" required />
+        <label>Gender</label>
+        <select id="edit_gender" required>
+          <option value="">Select</option><option>Male</option><option>Female</option><option>Other</option>
+        </select>
+        <label>Location</label><input id="edit_location" required />
+        <div class="grid-2" style="margin-top:12px;">
+          <button type="submit" class="btn">Save</button>
+          <button type="button" id="cancelEdit" class="btn alt">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="records.js"></script>
+</body>
+</html>

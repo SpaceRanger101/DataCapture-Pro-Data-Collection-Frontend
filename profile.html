@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Profile — DataCapture Pro</title>
+
+  <style>
+    :root {--bg:#f4f7fb;--card:#fff;--muted:#6b7280;--accent:#2563eb;--text:#0f172a;}
+    [data-theme="dark"] {--bg:#0b1220;--card:#071126;--muted:#9aa6b2;--accent:#60a5fa;--text:#e6eef8;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);}
+    a{text-decoration:none;color:inherit;}
+    .topnav{display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:wrap;}
+    .topnav a{padding:8px 12px;border-radius:6px;color:var(--muted);font-weight:600;}
+    .topnav a.active{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,0.06);color:var(--text);}
+    .topnav .right{margin-left:auto;display:flex;gap:8px;}
+    .btn{background:var(--accent);color:white;padding:10px;border:none;border-radius:8px;cursor:pointer;transition:0.2s;}
+    .btn:hover{opacity:0.85;}
+    .btn-small{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:6px 8px;border-radius:6px;cursor:pointer;}
+    .btn-small:hover{opacity:0.8;}
+    .page-center{display:flex;align-items:center;justify-content:center;padding:16px;}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06);width:100%;max-width:480px;}
+    h1,h2{text-align:center;margin-bottom:16px;}
+    .profile-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.06);}
+    .profile-row:last-child{border-bottom:none;}
+    label{font-weight:600;}
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html">Add</a>
+    <a href="records.html">Records</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html" class="active">Profile</a>
+    <div class="right">
+      <button id="themeToggle" class="btn-small">Dark</button>
+      <a href="login.html" class="btn-small">Logout</a>
+    </div>
+  </nav>
+
+  <main class="page-center">
+    <div class="card">
+      <h1>Profile</h1>
+      <h2>User Details</h2>
+
+      <div class="profile-row">
+        <label>Full Name:</label>
+        <span id="profileName">John Doe</span>
+      </div>
+      <div class="profile-row">
+        <label>Email:</label>
+        <span id="profileEmail">john@example.com</span>
+      </div>
+      <div class="profile-row">
+        <label>Phone:</label>
+        <span id="profilePhone">+265 999 000 111</span>
+      </div>
+      <div class="profile-row">
+        <label>Username:</label>
+        <span id="profileUsername">johndoe</span>
+      </div>
+      <div class="profile-row">
+        <label>Location:</label>
+        <span id="profileLocation">Lilongwe</span>
+      </div>
+
+      <div style="margin-top:16px; text-align:center;">
+        <button id="editProfile" class="btn">Edit Profile</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Example: Populate profile from localStorage or hardcoded
+    const user = JSON.parse(localStorage.getItem('user')) || {
+      name:'John Doe',
+      email:'john@example.com',
+      phone:'+265 999 000 111',
+      username:'johndoe',
+      location:'Lilongwe'
+    };
+
+    document.getElementById('profileName').innerText = user.name;
+    document.getElementById('profileEmail').innerText = user.email;
+    document.getElementById('profilePhone').innerText = user.phone;
+    document.getElementById('profileUsername').innerText = user.username;
+    document.getElementById('profileLocation').innerText = user.location;
+
+    document.getElementById('editProfile').addEventListener('click', () => {
+      alert('Edit Profile feature coming soon!');
+    });
+
+    // Theme toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      if(document.documentElement.hasAttribute('data-theme')){
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme','dark');
+      }
+    });
+  </script>
+</body>
+</html>

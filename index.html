@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Add Record — DataCapture Pro</title>
+  
+  <style>
+    :root {--bg:#f4f7fb;--card:#fff;--muted:#6b7280;--accent:#2563eb;--text:#0f172a;}
+    [data-theme="dark"] {--bg:#0b1220;--card:#071126;--muted:#9aa6b2;--accent:#60a5fa;--text:#e6eef8;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);}
+    a{text-decoration:none;color:inherit;}
+    .topnav{display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:wrap;}
+    .topnav a{padding:8px 12px;border-radius:6px;color:var(--muted);font-weight:600;}
+    .topnav a.active{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,0.06);color:var(--text);}
+    .topnav .right{margin-left:auto;display:flex;gap:8px;}
+    .btn{background:var(--accent);color:white;padding:10px;border:none;border-radius:8px;cursor:pointer;transition:0.2s;}
+    .btn:hover{opacity:0.85;}
+    .btn.alt{background:transparent;border:1px solid var(--accent);color:var(--accent);}
+    .btn-small{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:6px 8px;border-radius:6px;cursor:pointer;}
+    .btn-small:hover{opacity:0.8;}
+    .page-center{display:flex;align-items:center;justify-content:center;height:calc(100vh - 50px);}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06);}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+    @media (max-width:900px){.grid-2{grid-template-columns:1fr;}.topnav{flex-wrap:wrap;}}
+    label{font-weight:600;margin-bottom:6px;display:block;}
+    input,select,textarea{width:100%;padding:10px;border:1px solid #e6eef8;border-radius:8px;background:transparent;color:var(--text);}
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <a href="index.html" class="active">Add</a>
+    <a href="records.html">Records</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <div class="right">
+      <button id="themeToggle" class="btn-small">Dark</button>
+      <a href="login.html" class="btn-small">Logout</a>
+    </div>
+  </nav>
+
+  <main class="page-center">
+    <form id="dataForm" class="card" style="width:100%; max-width:500px;">
+      <h1 style="text-align:center; margin-bottom:16px;">Add New Record</h1>
+
+      <div class="grid-2">
+        <div>
+          <label>Full name</label>
+          <input id="fullname" required />
+        </div>
+        <div>
+          <label>Age</label>
+          <input id="age" type="number" min="0" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Email</label>
+          <input id="email" type="email" required />
+        </div>
+        <div>
+          <label>Phone</label>
+          <input id="phone" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Gender</label>
+          <select id="gender" required>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label>Location</label>
+          <input id="location" required />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <button id="saveBtn" class="btn">Save Record</button>
+        <button id="saveAndView" class="btn alt" type="button">Save & View Records</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="form.js"></script>
+</body>
+</html>
